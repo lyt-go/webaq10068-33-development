@@ -2,6 +2,7 @@ import * as filtr from './filtr'
 import * as domain from './domain'
 import * as script from './script'
 import * as csp from './csp'
+import * as evidence from './evidence'
 import * as violation from './violation'
 import * as inject from './inject'
 import * as sandbox from './sandbox'
@@ -23,6 +24,7 @@ const DOMAINS = {
   script,
   csp,
   violation,
+  evidence,
   inject,
   sandbox,
   iframe,

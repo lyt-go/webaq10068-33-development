@@ -253,3 +253,52 @@ h2 {
 }
 .status-legend { display: flex; flex-wrap: wrap; gap: 12px; margin: 0 0 10px; font-size: 12px; color: var(--muted); }
 .legend-item { background: #eef2f7; border-radius: 999px; padding: 2px 10px; }
+/* 演练：批量撤回与策略范围 */
+.batch-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 14px;
+  margin: 0 0 12px;
+}
+.batch-head { font-weight: 600; }
+.batch-count { color: var(--muted); font-size: 13px; }
+.batch-input { border: 1px solid #9eafa4; border-radius: 6px; padding: 7px 9px; min-width: 220px; }
+.select-cell { width: 46px; text-align: center; }
+.select-locked { color: #a0aaa3; }
+.receipt-panel { margin-top: 18px; }
+.receipt-panel h3 { margin: 0 0 8px; font-size: 15px; }
+.receipt-card {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-left: 4px solid #708c70;
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin-bottom: 8px;
+  font-size: 13px;
+}
+.receipt-card header { display: flex; gap: 12px; color: var(--muted); margin-bottom: 4px; }
+.receipt-card p { margin: 4px 0; }
+.mono { font-family: "IBM Plex Mono", monospace; font-size: 12px; }
+.policy-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px; }
+.policy-card { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+.policy-card > header { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.policy-card h3 { margin: 0 6px 2px 0; font-size: 17px; display: inline; }
+.badge { display: inline-block; margin-left: 6px; padding: 2px 8px; border-radius: 999px; font-size: 12px; }
+.badge[data-state="review"] { background: #fbe7cf; color: #7a4312; }
+.badge[data-state="ok"] { background: #dce9cc; color: #284a1f; }
+.policy-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 14px; margin: 12px 0; }
+.policy-facts dt { font-size: 12px; color: var(--muted); }
+.policy-facts dd { margin: 0; font-size: 13px; overflow-wrap: anywhere; }
+.scope-block h4 { margin: 10px 0 4px; font-size: 13px; color: var(--muted); }
+.scope-list { margin: 0; padding-left: 18px; font-size: 13px; }
+.scope-list.lost li { color: #b42318; text-decoration: line-through; }
+.muted { color: var(--muted); font-size: 13px; margin: 0; }
+.policy-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+.receipt-detail { margin-top: 12px; }
+.receipt-detail summary { cursor: pointer; font-size: 13px; color: var(--muted); }
+.status-line { background: #dce9cc; border: 1px solid #b7cfa0; border-radius: 8px; padding: 8px 12px; font-size: 13px; }

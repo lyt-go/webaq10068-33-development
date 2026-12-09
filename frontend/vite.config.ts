@@ -1,10 +1,11 @@
 import { fileURLToPath, URL } from 'node:url'
 import { defineConfig } from 'vite'
 import vue from '@vitejs/plugin-vue'
+import { drillRuntime } from './drill-runtime'
 
 // 各页面从本地数据服务读取记录，入口位于 src/api/local-service.ts。
 export default defineConfig({
-  plugins: [vue()],
+  plugins: [vue(), drillRuntime()],
   resolve: {
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url)),

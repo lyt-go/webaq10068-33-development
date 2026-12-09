@@ -13,10 +13,12 @@
 .
 ├── frontend/                 Vue 3 + Vite + TypeScript 前端（唯一运行单元）
 │   ├── src/views/WorkbenchView.vue|tsx  全部模块共享工作台
-│   ├── src/domain/           每个模块独立数据计算与状态逻辑
+│   ├── src/views/CspDrillView.vue      CSP策略的剩余范围 / 续用 / 独立核准
+│   ├── src/domain/           每个模块独立数据计算与状态逻辑（drill.ts 为演练流程）
 │   ├── src/api/local-service.ts   本地数据服务：列表、筛选、动作流转、导出
 │   ├── src/data/             模块元数据 / 示例数据 / localStorage 持久化
-│   └── vite.config.ts        dev server 配置（open: false，无 /api 代理）
+│   ├── drill-runtime.ts      演练页运行时：无脚本页面 + 按来源动态下发 CSP
+│   └── vite.config.ts        dev / preview 配置（open: false，无 /api 代理）
 ├── .gitignore
 └── docker-compose.yml
 ```
@@ -37,6 +39,27 @@ npm run dev
 cd frontend
 npm run build
 ```
+
+同一份构建里既跑工作台也跑演练页，生产预览用：
+
+```bash
+cd frontend
+npm run serve        # vite preview，复用 drill-runtime 插件
+```
+
+## 演练流程（批量撤回 → 续用）
+
+- 违规事件工作台新增「按所选编号批量撤回核对记录」：勾选或直接输入编号，一次撤回多条。
+  选区只收「本轮作废」的已确认记录，未选中的北门记录不会被动到。
+- 撤回会一并作废对应的一块图片来源，并在原事件上留下办结回执（记录编号、作废依据、
+  受影响策略与失去的范围）；CSP 策略卡也能看到同一份撤回结果。
+- 图片来源按「策略 + 演练页 + 用途」成块管理：撤回后该块图从实际 CSP 移除，CSP 由服务端按
+  剩余范围动态下发。待复核期间演练页退回 `img-src 'self'`，同源基本图始终可用。
+- 从原策略续用只吃剩余的有效依据，不补证据、不重新选图；没有剩余依据的策略（如失去临时图的
+  西门）不能借别的策略恢复，需先为本策略「独立核准新依据」，再按原编号续用。
+- 演练页 `/drill/east`、`/drill/west`、`/drill/north` 是无脚本页面，图片由 `127.0.0.1:5199`
+  按来源拆成不同主机名提供；东门、西门、北门互不串用（西门与北门共用同一个报告端点）。
+- 原部署记录保留在 CSP 策略上，撤回和续用都不改动它。
 
 ## 业务模块
 
